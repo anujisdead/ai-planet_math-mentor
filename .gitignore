@@ -1,0 +1,27 @@
+# Environment
+.env
+__pycache__/
+*.pyc
+*.pyo
+
+# Data
+*.faiss
+faiss_index/
+memory.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Whisper model cache
+*.pt
+
+# Audio temp files
+*.wav
+*.mp3
+*.m4a
+!knowledge_base/*
