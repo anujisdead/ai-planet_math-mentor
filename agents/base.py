@@ -31,7 +31,7 @@ class Agent:
         self.description = description
 
     def call_llm(self, system_prompt: str, user_prompt: str, temperature: float = 0.3) -> str:
-        """Make an LLM call using OpenAI."""
+        """Make an LLM call using OpenAI in JSON mode."""
         response = client.chat.completions.create(
             model=LLM_MODEL,
             messages=[
@@ -40,6 +40,7 @@ class Agent:
             ],
             temperature=temperature,
             max_tokens=4096,
+            response_format={"type": "json_object"},
         )
         return response.choices[0].message.content
 
